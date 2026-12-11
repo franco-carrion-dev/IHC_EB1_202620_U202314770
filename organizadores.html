@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Grupos | Cultura a Mano</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">CM</span>
+        <span class="brand-name">Cultura a Mano</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="estudiantes.html">Estudiantes</a>
+        <a href="organizadores.html" class="active">Organizadores</a>
+        <a href="aficionados.html">Aficionados</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container narrow-container" id="group-booking">
+      <!-- Selector opcional para demostrar distintos eventos y restricciones -->
+      <div class="event-switcher card">
+        <label for="event-selector"><strong>Cambiar evento para verificar restricciones de público:</strong></label>
+        <select id="event-selector">
+          <option value="0">Exposición Nocturna de Arte Urbano (Jóvenes y Adultos)</option>
+          <option value="1">Taller de Grabado con Solventes (Solo Adultos +18)</option>
+          <option value="2">Festival Familiar de Teatro y Música (Todo Público)</option>
+        </select>
+      </div>
+
+      <!-- Encabezado estándar del evento: Nombre (Público) + Fecha y hora -->
+      <section class="event-banner card">
+        <span class="card-tag">Registro para Organizadores de Grupos</span>
+        <h1 class="event-title" id="org-event-title">
+          Exposición Nocturna de Arte Urbano <span>(Jóvenes y Adultos)</span>
+        </h1>
+        <p class="event-datetime" id="org-event-datetime">
+          <strong>Fecha y hora:</strong> Sábado 19 de diciembre de 2026 · 19:00 hrs
+        </p>
+      </section>
+
+      <!-- Módulo de selección de participantes estilo boletería de cine -->
+      <section class="card module-card" aria-labelledby="selector-participantes-titulo">
+        <div class="module-header">
+          <h2 id="selector-participantes-titulo">Selección de Participantes</h2>
+          <p>
+            Indica la cantidad de asistentes por categoría. Los públicos no aptos para este evento
+            permanecen bloqueados en <strong>0</strong>.
+          </p>
+        </div>
+
+        <div id="audience-rows" class="ticket-list">
+          <!-- Filas generadas dinámicamente por js/main.js según el evento -->
+        </div>
+      </section>
+
+      <!-- Recuadro de confirmación -->
+      <section class="card confirmation-box" aria-labelledby="confirmacion-titulo">
+        <h2 id="confirmacion-titulo">Confirmación de Registro Grupal</h2>
+
+        <div class="summary-grid">
+          <div class="summary-details">
+            <p class="summary-label">Resumen de participantes seleccionados:</p>
+            <ul id="summary-breakdown" class="summary-list">
+              <li>Aún no has seleccionado participantes.</li>
+            </ul>
+            <p class="summary-total">
+              Total de participantes: <strong id="total-participants">0</strong>
+            </p>
+          </div>
+
+          <form id="group-confirm-form" class="stacked-form">
+            <div class="form-group">
+              <label for="org-name">Nombre del organizador o institución <span class="req">*</span></label>
+              <input
+                type="text"
+                id="org-name"
+                placeholder="Ej. Centro Cultural San Borja / Ana Torres"
+                required
+              >
+            </div>
+            <div class="form-group">
+              <label for="org-email">Correo de contacto <span class="req">*</span></label>
+              <input
+                type="email"
+                id="org-email"
+                placeholder="organizador@correo.com"
+                required
+              >
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Confirmar visita grupal</button>
+          </form>
+        </div>
+
+        <div id="group-feedback" class="feedback-msg" role="status" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Cultura a Mano</strong> — Módulo para Organizadores de Grupos.</p>
+      <a href="index.html" class="footer-link">← Volver al inicio</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

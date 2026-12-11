@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notas de Estudiantes | Cultura a Mano</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">CM</span>
+        <span class="brand-name">Cultura a Mano</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="estudiantes.html" class="active">Estudiantes</a>
+        <a href="organizadores.html">Organizadores</a>
+        <a href="aficionados.html">Aficionados</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container narrow-container">
+      <!-- Encabezado estándar del evento -->
+      <section class="event-banner card">
+        <div class="event-meta-top">
+          <span class="status-pill status-live" id="event-status-badge">● Evento en proceso</span>
+          <button type="button" class="btn btn-outline btn-sm" id="toggle-event-status">
+            Simular fin del evento
+          </button>
+        </div>
+        <h1 class="event-title">
+          Taller de Ilustración y Composición Visual <span>(Estudiantes)</span>
+        </h1>
+        <p class="event-datetime">
+          <strong>Fecha y hora:</strong> Viernes 11 de diciembre de 2026 · 15:00 – 17:30 hrs
+        </p>
+      </section>
+
+      <!-- Módulo tipo blog para tomar notas -->
+      <section class="card module-card" aria-labelledby="form-notas-titulo">
+        <div class="module-header">
+          <h2 id="form-notas-titulo">Cuaderno Digital de Apuntes</h2>
+          <p id="notes-helper-text">
+            Registra tus ideas clave durante la sesión. Todas tus notas quedarán guardadas incluso cuando termine el evento.
+          </p>
+        </div>
+
+        <form id="notes-form" class="stacked-form">
+          <div class="form-group">
+            <label for="note-title">Título del apunte <span class="req">*</span></label>
+            <input
+              type="text"
+              id="note-title"
+              placeholder="Ej. Regla de tercios y contraste cromático"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="note-content">Contenido de la nota <span class="req">*</span></label>
+            <textarea
+              id="note-content"
+              rows="4"
+              placeholder="Escribe aquí tus aprendizajes, citas del ponente o ideas para repasar..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="save-note-btn">Guardar nota en mi blog</button>
+          </div>
+
+          <div id="note-feedback" class="feedback-msg" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- Historial tipo Blog accesible durante y después del evento -->
+      <section class="card module-card" aria-labelledby="historial-notas-titulo">
+        <div class="blog-header">
+          <div>
+            <h2 id="historial-notas-titulo">Mis Notas Guardadas</h2>
+            <p class="muted-text">Disponibles en cualquier momento, durante y después de cada actividad.</p>
+          </div>
+          <div class="filter-group" role="group" aria-label="Filtrar notas">
+            <button type="button" class="btn btn-sm btn-filter active" data-filter="todas">Todas</button>
+            <button type="button" class="btn btn-sm btn-filter" data-filter="En proceso">Evento actual</button>
+            <button type="button" class="btn btn-sm btn-filter" data-filter="Finalizado">Eventos finalizados</button>
+          </div>
+        </div>
+
+        <div id="notes-list" class="blog-list">
+          <!-- Renderizado dinámicamente por js/main.js -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Cultura a Mano</strong> — Módulo para Estudiantes.</p>
+      <a href="index.html" class="footer-link">← Volver al inicio</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
